@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="ro">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    {% load static %}
+    <title>Delete Review</title>
+    <link rel="stylesheet" href="{% static 'CSS/review_style.css' %}">
+</head>
+
+<body>
+    <main class="review-card">
+        <h1>Delete Review</h1>
+        <p>Are you sure you want to delete the review by {{ review.email }}?</p>
+        <form method="post">
+            {% csrf_token %}
+            <button type="submit" class="danger">Delete</button>
+        </form>
+        <a href="{% url 'home' %}" class="back-link">Cancel</a>
+    </main>
+</body>
+
+</html>

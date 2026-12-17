@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="ro">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    {% load static %}
+    <title>Acasă</title>
+    <link rel="stylesheet" href="{% static 'CSS/home_style.css' %}">
+    <link rel="stylesheet" href="{% static 'CSS/cursor.css' %}">
+</head>
+
+<body>
+    <header>
+        <div class="container">
+            <h1>Comunitatea de Tehnologii Web 2025</h1>
+            <nav>
+                <a href="{% url 'home' %}">Acasă</a>
+                <a href="{% url 'galerie' %}">Galerie</a>
+                <a href="{% url 'universities' %}">Universități</a>
+                <a href="{% url 'chatbot' %}">Chatbot</a>
+                <a href="{% url 'meals_page' %}">Rețete</a>
+                <a href="{% url 'login' %}">Login</a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="container">
+        <section class="columns">
+
+            <div class="column">
+                <h2>HTML</h2>
+                <p>Învață structura paginilor web: titluri, paragrafe, liste, formulare și elemente semantice
+                    precum header, main și footer.</p>
+                <a href="https://developer.mozilla.org/ro/docs/Web/HTML" class="btn" target="_blank">Află mai mult</a>
+            </div>
+
+            <div class="column">
+                <h2>CSS</h2>
+                <p>Stilizează paginile: culori, fonturi, spațiere, layout cu Flexbox și Grid și pagini care se
+                    adaptează pe telefon cu media queries.</p>
+                <a href="https://developer.mozilla.org/ro/docs/Web/CSS" class="btn" target="_blank">Află mai mult</a>
+            </div>
+
+            <div class="column">
+                <h2>JavaScript</h2>
+                <p>Adaugă interactivitate: evenimente, manipularea DOM-ului, validarea formularelor și cereri
+                    către API-uri cu fetch.</p>
+                <a href="https://developer.mozilla.org/ro/docs/Web/JavaScript" class="btn" target="_blank">Află mai mult</a>
+            </div>
+
+        </section>
+
+        <section class="reviews">
+            <h2>Reviews</h2>
+            <ul>
+                {% for review in reviews %}
+                <li>
+                    <p><strong>{{ review.email }}</strong> ({{ review.date }})</p>
+                    <p>Rating: {{ review.rating }}</p>
+                    <p>{{ review.comment }}</p>
+                    <a href="{% url 'update_review' review.id %}">Update</a>
+                    <a href="{% url 'delete_review' review.id %}">Delete</a>
+                </li>
+                {% empty %}
+                <li class="no-reviews">Încă nu există recenzii.</li>
+                {% endfor %}
+            </ul>
+            <a href="{% url 'submit_review' %}" class="btn">Leave a Review</a>
+        </section>
+    </main>
+
+    <footer>
+        <p>&copy; 2025 Comunitatea de Tehnologii Web · Facultatea de Matematică și Informatică, UVT</p>
+        <p><a href="https://info.uvt.ro" target="_blank">info.uvt.ro</a></p>
+    </footer>
+
+    <script src="{% static 'JS/cursor.js' %}"></script>
+</body>
+
+</html>

@@ -1,0 +1,55 @@
+body {
+    margin: 0;
+    padding: 20px;
+    background-color: #28323e;
+    color: white;
+    font-family: Arial, Helvetica, sans-serif;
+    text-align: center;
+}
+
+.back-link {
+    display: inline-block;
+    color: #6fa0e0;
+    text-decoration: none;
+    margin-bottom: 10px;
+}
+
+.back-link:hover {
+    color: white;
+}
+
+h1 {
+    font-weight: normal;
+}
+
+.carousel-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.carousel-view {
+    width: 700px;
+    max-width: 100%;
+    height: 450px;
+    overflow: hidden;
+    border: 4px solid #3f6fb5;
+    border-radius: 12px;
+}
+
+.carousel-view img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.5s ease, opacity 0.4s ease;
+}
+
+.carousel-view img:hover {
+    transform: scale(1.08);
+}
+
+@media (max-width: 600px) {
+    .carousel-view {
+        height: 280px;
+    }
+}

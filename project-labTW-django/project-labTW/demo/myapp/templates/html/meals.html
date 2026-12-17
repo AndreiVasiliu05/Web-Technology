@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="ro">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    {% load static %}
+    <link rel="stylesheet" href="{% static 'CSS/meals_style.css' %}">
+    <title>Rețete</title>
+</head>
+
+<body>
+    <header>
+        <nav>
+            <ul>
+                <li><a href="{% url 'home' %}">Acasă</a></li>
+                <li><a href="{% url 'galerie' %}">Galerie</a></li>
+                <li><a href="{% url 'universities' %}">Universități</a></li>
+                <li><a href="{% url 'chatbot' %}">Chatbot</a></li>
+                <li><a href="{% url 'meals_page' %}">Rețete</a></li>
+                <li><a href="{% url 'login' %}">Login</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <h1>Caută rețete</h1>
+
+        <form id="searchForm">
+            <input id="queryInput" type="text" placeholder="Search... (ex: pasta, chicken)">
+            <button id="searchBtn" type="submit">Search</button>
+            <button id="exportBtn" type="button" disabled>Export CSV</button>
+        </form>
+
+        <p id="status" aria-live="polite"></p>
+
+        <div id="results"></div>
+    </main>
+
+    <footer>
+        <p>Date oferite de <a href="https://www.themealdb.com" target="_blank">TheMealDB</a></p>
+    </footer>
+
+    <script src="{% static 'JS/meals.js' %}"></script>
+</body>
+
+</html>

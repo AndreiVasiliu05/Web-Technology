@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="ro">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Laborator 3 - CSS</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+    <header>
+        <nav>
+            <a href="index.html" class="brand">TW Lab 3</a>
+            <ul class="nav-links">
+                <li><a href="#selectors">Selectori</a></li>
+                <li><a href="#gallery">Galerie</a></li>
+                <li><a href="bootstrap-gallery.html">Bootstrap</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main class="page">
+
+        <section id="selectors">
+            <h2>1. Selectori CSS</h2>
+            <p class="important">An important paragraph</p>
+        </section>
+
+        <section id="box-model">
+            <h2>2. Box Model</h2>
+            <div class="box-demo">
+                <div class="card-a">Card A<br>content-box</div>
+                <div class="card-b">Card B<br>border-box</div>
+            </div>
+        </section>
+
+        <section id="gallery">
+            <h2>4. Galerie CSS Grid</h2>
+            <div class="gallery">
+                <article class="gallery-card">
+                    <h3>HTML</h3>
+                    <p>Structura paginilor web.</p>
+                </article>
+                <article class="gallery-card">
+                    <h3>CSS</h3>
+                    <p>Stilizarea și aranjarea elementelor.</p>
+                </article>
+                <article class="gallery-card">
+                    <h3>JavaScript</h3>
+                    <p>Interactivitate și logică în browser.</p>
+                </article>
+                <article class="gallery-card">
+                    <h3>Flexbox</h3>
+                    <p>Aranjare pe o singură axă.</p>
+                </article>
+                <article class="gallery-card">
+                    <h3>Grid</h3>
+                    <p>Aranjare pe rânduri și coloane.</p>
+                </article>
+                <article class="gallery-card">
+                    <h3>Bootstrap</h3>
+                    <p>Framework CSS cu clase gata făcute.</p>
+                </article>
+            </div>
+        </section>
+
+        <section id="layout-demo">
+            <h2>5. Sidebar + conținut</h2>
+            <div class="layout">
+                <aside class="sidebar">
+                    <h3>Meniu</h3>
+                    <ul>
+                        <li><a href="#selectors">Selectori</a></li>
+                        <li><a href="#box-model">Box Model</a></li>
+                        <li><a href="#gallery">Galerie</a></li>
+                    </ul>
+                </aside>
+                <div class="content">
+                    <h3>Conținut principal</h3>
+                    <p>Pe ecrane înguste, sidebar-ul și conținutul stau unul sub altul.
+                        De la 768px în sus apar pe două coloane, în proporția 1:2.</p>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+</body>
+
+</html>
